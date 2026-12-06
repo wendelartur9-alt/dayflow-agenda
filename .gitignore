@@ -1,0 +1,12 @@
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Dependências e builds (se adicionados futuramente)
+node_modules/
+dist/
+build/
