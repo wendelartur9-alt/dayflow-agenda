@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6657e8">
+  <meta name="description" content="Sua agenda pessoal para organizar tarefas e compromissos.">
+  <title>Dayflow — Organize seu dia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Agenda início">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="4"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></svg></span>
+        <span>day<span class="brand-light">flow</span></span>
+      </a>
+      <button class="new-task-button" id="openTaskModal"><span>＋</span> Novo compromisso</button>
+      <div class="side-label">MENU PRINCIPAL</div>
+      <nav class="nav-list" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="today"><span class="nav-icon">◷</span> Meu dia <span class="nav-count" id="todayNavCount">0</span></button>
+        <button class="nav-link" data-view="upcoming"><span class="nav-icon">▦</span> Próximos</button>
+        <button class="nav-link" data-view="all"><span class="nav-icon">☷</span> Todos os compromissos</button>
+      </nav>
+      <div class="side-label category-label">CATEGORIAS</div>
+      <div class="category-list">
+        <button class="category-link" data-category="Estudos"><i class="dot purple"></i> Estudos</button>
+        <button class="category-link" data-category="Trabalho"><i class="dot blue"></i> Trabalho</button>
+        <button class="category-link" data-category="Pessoal"><i class="dot orange"></i> Pessoal</button>
+        <button class="category-link" data-category="Saúde"><i class="dot green"></i> Saúde</button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-spark">✦</span><strong>Um passo de cada vez.</strong><p>Organize suas tarefas e transforme seus planos em realizações.</p></div>
+        <div class="profile"><div class="avatar">W</div><div><strong>Minha agenda</strong><small>Espaço pessoal</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbTitle">Meu dia</strong></div>
+        <div class="top-actions">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="Abrir menu">☰</button>
+          <button class="icon-button" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">☾</button>
+          <div class="today-chip"><span class="live-dot"></span><span id="headerDate"></span></div>
+        </div>
+      </header>
+      <section class="welcome-row">
+        <div><p class="eyebrow" id="welcomeEyebrow">SEU ESPAÇO, SEU RITMO</p><h1 id="pageTitle">Bom dia! <span class="wave">✦</span></h1><p class="subtitle" id="pageSubtitle">Veja o que está nos seus planos para hoje.</p></div>
+        <button class="primary-button desktop-add" id="openTaskModal2"><span>＋</span> Adicionar tarefa</button>
+      </section>
+      <section class="stats-grid" aria-label="Resumo da agenda">
+        <article class="stat-card"><div class="stat-top"><span>Compromissos de hoje</span><span class="stat-icon violet">◷</span></div><div class="stat-number" id="statToday">0</div><div class="stat-foot"><span class="stat-note">Planejados para hoje</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Concluídos</span><span class="stat-icon green-bg">✓</span></div><div class="stat-number" id="statDone">0</div><div class="stat-foot"><span class="stat-note" id="doneCaption">Continue avançando!</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Pendentes</span><span class="stat-icon amber-bg">◌</span></div><div class="stat-number" id="statPending">0</div><div class="stat-foot"><span class="stat-note">Ainda precisam da sua atenção</span></div></article>
+        <article class="stat-card progress-stat"><div class="stat-top"><span>Seu progresso</span><span class="stat-icon blue-bg">↗</span></div><div class="progress-line"><div class="progress-track"><span id="progressBar"></span></div><strong id="progressPercent">0%</strong></div><div class="stat-foot"><span class="stat-note">Tarefas de hoje concluídas</span></div></article>
+      </section>
+      <div class="content-grid">
+        <section class="tasks-panel panel">
+          <div class="panel-heading"><div><p class="eyebrow">ORGANIZAÇÃO</p><h2 id="tasksHeading">Agenda de hoje</h2></div><button class="text-button" id="clearFilters">Limpar filtros <span>↗</span></button></div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Buscar compromisso..." aria-label="Buscar compromisso"></label>
+            <select id="statusFilter" aria-label="Filtrar por status"><option value="all">Todos os status</option><option value="pending">Pendentes</option><option value="done">Concluídos</option></select>
+            <select id="priorityFilter" aria-label="Filtrar por prioridade"><option value="all">Prioridades</option><option value="Alta">Alta</option><option value="Média">Média</option><option value="Baixa">Baixa</option></select>
+          </div>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="emptyState"><div class="empty-illustration">✦</div><h3>Nenhum compromisso por aqui</h3><p>Adicione uma tarefa ou ajuste os filtros para encontrar o que procura.</p><button class="primary-button" id="emptyAdd">＋ Criar compromisso</button></div>
+          <div class="list-footer"><span id="listSummary">0 compromissos</span><span>Salvo automaticamente neste dispositivo <i class="save-dot"></i></span></div>
+        </section>
+        <aside class="right-column">
+          <section class="calendar-panel panel"><div class="calendar-heading"><div><p class="eyebrow">VISÃO GERAL</p><h2>Calendário</h2></div><div class="calendar-arrows"><button id="prevMonth" aria-label="Mês anterior">‹</button><button id="nextMonth" aria-label="Próximo mês">›</button></div></div><div class="month-label" id="monthLabel"></div><div class="calendar-grid calendar-weekdays"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="calendar-grid" id="calendarDays"></div><div class="calendar-legend"><span><i class="legend-dot today-dot"></i> Hoje</span><span><i class="legend-dot event-dot"></i> Com compromisso</span></div></section>
+          <section class="focus-card"><div class="focus-decoration">✧</div><p class="eyebrow">LEMBRETE DO DIA</p><h3>Seu tempo é valioso.</h3><p>Priorize o que importa. Pequenas ações consistentes constroem grandes resultados.</p><span class="focus-bottom">DAYFLOW <b>•</b> ORGANIZE-SE</span></section>
+        </aside>
+      </div>
+      <footer class="footer">Feito com cuidado para organizar seus dias. <span>dayflow © <span id="year"></span></span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header"><div><p class="eyebrow">NOVO PLANEJAMENTO</p><h2 id="modalTitle">Adicionar compromisso</h2></div><button class="close-modal" id="closeModal" aria-label="Fechar">×</button></div>
+    <form id="taskForm"><input type="hidden" id="taskId">
+      <label class="field-label" for="taskTitle">Nome do compromisso</label><input class="form-control" id="taskTitle" type="text" maxlength="90" placeholder="Ex.: Estudar matemática" required>
+      <div class="form-row"><div><label class="field-label" for="taskDate">Data</label><input class="form-control" id="taskDate" type="date" required></div><div><label class="field-label" for="taskTime">Horário</label><input class="form-control" id="taskTime" type="time"></div></div>
+      <div class="form-row"><div><label class="field-label" for="taskCategory">Categoria</label><select class="form-control" id="taskCategory"><option>Estudos</option><option>Trabalho</option><option>Pessoal</option><option>Saúde</option><option>Outros</option></select></div><div><label class="field-label" for="taskPriority">Prioridade</label><select class="form-control" id="taskPriority"><option>Baixa</option><option selected>Média</option><option>Alta</option></select></div></div>
+      <label class="field-label" for="taskDescription">Descrição <span class="optional">OPCIONAL</span></label><textarea class="form-control description-input" id="taskDescription" rows="3" maxlength="240" placeholder="Adicione detalhes ou observações..."></textarea>
+      <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancelar</button><button type="submit" class="primary-button" id="saveTaskButton">Salvar compromisso <span>→</span></button></div>
+    </form>
+  </section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
